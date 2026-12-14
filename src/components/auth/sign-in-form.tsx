@@ -11,6 +11,11 @@ import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
 import { GoogleButton } from "./google-button";
 
+// Only same-site paths are allowed as a post-login destination
+function safeNext(value: string | null) {
+  return value && value.startsWith("/") && !value.startsWith("//") ? value : "/dashboard";
+}
+
 export function SignInForm() {
   const router = useRouter();
   const params = useSearchParams();
@@ -29,8 +34,7 @@ export function SignInForm() {
     if (error) return toast.error(error.message || "Invalid email or password");
 
     toast.success("Welcome back!");
-    // /dashboard redirects to the dashboard of the user's role
-    router.push(params.get("next") || "/dashboard");
+    router.push(safeNext(params.get("next")));
     router.refresh();
   }
 
