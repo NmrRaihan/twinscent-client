@@ -1,0 +1,79 @@
+/* TwinScent theme: ivory / charcoal / antique gold. Imported AFTER globals.css so it overrides shadcn tokens. */
+:root {
+  --background: #faf6ee;
+  --foreground: #1c1815;
+  --card: #ffffff;
+  --card-foreground: #1c1815;
+  --popover: #ffffff;
+  --popover-foreground: #1c1815;
+  --primary: #231e1a;
+  --primary-foreground: #f6efe0;
+  --secondary: #f1e9d8;
+  --secondary-foreground: #231e1a;
+  --muted: #f3ede0;
+  --muted-foreground: #6b6257;
+  --accent: #ecdcb6;
+  --accent-foreground: #231e1a;
+  --destructive: #b3261e;
+  --border: #e5dcc8;
+  --input: #e0d6bf;
+  --ring: #b8923f;
+  --radius: 0.625rem;
+  --gold: #b8923f;
+  --gold-text: #86671f;
+  --gold-soft: #f1e5c4;
+}
+
+.dark {
+  --background: #14110f;
+  --foreground: #f4ece0;
+  --card: #1d1916;
+  --card-foreground: #f4ece0;
+  --popover: #1d1916;
+  --popover-foreground: #f4ece0;
+  --primary: #d4af62;
+  --primary-foreground: #1a1511;
+  --secondary: #262019;
+  --secondary-foreground: #f4ece0;
+  --muted: #221d18;
+  --muted-foreground: #a89d8c;
+  --accent: #3a2f1c;
+  --accent-foreground: #f4ece0;
+  --destructive: #e5675e;
+  --border: #322b23;
+  --input: #3a3128;
+  --ring: #d4af62;
+  --gold: #d4af62;
+  --gold-text: #d4af62;
+  --gold-soft: #2c2415;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.font-display {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+}
+/* One heading style for every section */
+.section-title {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+.text-gold { color: var(--gold); }
+.text-gold-text { color: var(--gold-text); }
+.bg-gold-soft { background: var(--gold-soft); }
+.border-gold { border-color: var(--gold); }
+.hero-bg {
+  background:
+    radial-gradient(60% 50% at 80% 20%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 70%),
+    radial-gradient(50% 50% at 10% 90%, color-mix(in srgb, var(--gold) 12%, transparent), transparent 70%);
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
