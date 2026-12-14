@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+TwinScent: Perfume Marketplace (Client)
 
-## Getting Started
+TwinScent is a role-based perfume marketplace. Customers discover and order fragrances, vendors (boutiques) publish perfumes and manage orders, and admins moderate users, listings and payments. Vendors can upgrade to Premium through Stripe for unlimited listings, a Premium badge and featured placement.
 
-First, run the development server:
+Live site: <ADD_LIVE_CLIENT_URL>
+Live API: <ADD_LIVE_SERVER_URL>
+Client repository: <ADD_CLIENT_REPO_URL>
+Server repository: <ADD_SERVER_REPO_URL>
+Important features
+Better Auth: email/password and Google sign-in, role selection (vendor or customer), admin assigned securely (never via public sign-up)
+Role-based dashboards (admin, vendor, customer) protected on the server; blocked users cannot access protected features
+Home page with featured perfumes, scent families, Why Choose and How It Works sections, Framer Motion animations
+Browse with search, scent-family, location and price filters, price sorting and pagination
+Perfume details with gallery and vendor info; order form with delivery date, address and gift message; duplicate-order and own-item protection
+Vendor: add/edit/delete perfumes with ImgBB image upload, availability toggle, accept/reject orders, free plan limit (3 active)
+Customer: my orders, cancel pending orders, order status timeline
+Admin: stats and charts, user search/filter/block, perfume approval and moderation, read-only transactions
+Stripe Checkout subscription with webhook-verified Premium activation
+Dark / light mode, responsive layout, toast notifications, loading, empty and error states, custom 404
+Technology stack (npm packages)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+next, react, react-dom, typescript, tailwindcss, @tailwindcss/postcss, shadcn, class-variance-authority, clsx, tailwind-merge, tw-animate-css, lucide-react, framer-motion, sonner, recharts, better-auth, mongodb, server-only
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Installation
+bash
+git clone <ADD_CLIENT_REPO_URL>
+cd twinscent-client
+npm install
+cp .env.example .env.local   # fill in the values
+Run locally
+bash
+npm run dev     # http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The API (twinscent-server) must also be running on NEXT_PUBLIC_API_URL.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Environment variables
 
-## Learn More
+MONGODB_URI, DB_NAME, BETTER_AUTH_SECRET, BETTER_AUTH_URL, NEXT_PUBLIC_API_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, IMGBB_API_KEY
 
-To learn more about Next.js, take a look at the following resources:
+BETTER_AUTH_URL must exactly equal CLIENT_URL on the server (it is the JWT issuer).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Challenge 1: Advanced search and sorting
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The Browse page keeps its filters in the URL and calls GET /api/perfumes?q=&category=&location=&minPrice=&maxPrice=&sort=price_asc|price_desc|newest&page=&limit=. Text inputs are debounced (400 ms). The server runs one MongoDB aggregation ($match, vendor $lookup, $sort, $facet).
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Challenge 2: JWT / token verification
+Better Auth's jwt plugin issues a token; the client helper lib/api.ts caches it and sends Authorization: Bearer <token>.
+The Express middleware verifies signature, expiry and issuer against /api/auth/jwks, then loads the user from MongoDB.
+Role and blocked status always come from the database. Invalid or expired token: 401. Blocked user or wrong role: 403.
+On a 401 the client fetches a fresh token and retries once.
+Test the application
+Stripe test card: 4242 4242 4242 4242, any future date, any CVC
+Admin: see the submission form (credentials are not stored in the repository)
